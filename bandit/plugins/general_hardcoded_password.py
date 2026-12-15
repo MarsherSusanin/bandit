@@ -39,6 +39,9 @@ def hardcoded_password_string(context):
     - assigned to a class attribute that looks like a password
     - used in a comparison with a variable that looks like a password
 
+    Dictionary entries with a value of ``None`` are ignored. The string
+    ``"None"`` still triggers this check.
+
     Variables are considered to look like a password if they have match any one
     of:
 
@@ -99,7 +102,10 @@ def hardcoded_password_string(context):
         dict_node = node._bandit_parent
         pos = dict_node.keys.index(node)
         value_node = dict_node.values[pos]
-        if isinstance(value_node, ast.Constant):
+        if (
+            isinstance(value_node, ast.Constant)
+            and value_node.value is not None
+        ):
             return _report(value_node.value)
 
     elif isinstance(

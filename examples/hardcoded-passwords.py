@@ -103,3 +103,7 @@ info = {"password": "12345"}
 
 # ... but not:
 info = {"password": password}
+
+# Clearing a value is different from assigning a literal password.
+cleared = {"password": None, "api_token": None}
+literal = {"password": "None"}
